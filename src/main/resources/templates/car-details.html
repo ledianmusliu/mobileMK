@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - MobileMK</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .car-image {
+            height: 400px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border-radius: 8px;
+        }
+
+        .car-details-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .car-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .car-price {
+            font-size: 2rem;
+            color: #28a745;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .spec-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .description-section {
+            margin-top: 30px;
+        }
+
+        .description-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .seller-info {
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .seller-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .action-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-contact {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 500;
+        }
+
+        .btn-contact:hover {
+            background-color: #0056b3;
+        }
+
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">MobileMK</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/car}">Browse Cars</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/my-cars}">My Cars</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/car/add}">Post Car</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/dashboard}">Admin Panel</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link" th:href="@{/login}">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container mt-5">
+    <div th:if="${car == null}" class="alert alert-warning">
+        Car not found. <a th:href="@{/car}">Back to cars</a>
+    </div>
+
+    <div th:if="${car != null}">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Car Images -->
+                <div th:if="${car.imageUrls != null && !car.imageUrls.isEmpty()}" class="car-images-section mb-4">
+                    <div id="carImageCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div th:each="imageUrl, iterStat : ${car.imageUrls}" 
+                                 th:classappend="${iterStat.first ? 'active' : ''}" 
+                                 class="carousel-item">
+                                <img th:src="${imageUrl}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Car image">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carImageCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carImageCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    <!-- Thumbnail navigation -->
+                    <div th:if="${car.imageUrls.size() > 1}" class="d-flex gap-2 mt-2 overflow-auto">
+                        <img th:each="imageUrl, iterStat : ${car.imageUrls}" 
+                             th:src="${imageUrl}" 
+                             th:data-bs-target="'#carImageCarousel'"
+                             th:data-bs-slide-to="${iterStat.index}"
+                             class="img-thumbnail" 
+                             style="width: 100px; height: 100px; object-fit: cover; cursor: pointer;"
+                             alt="Thumbnail">
+                    </div>
+                </div>
+                <div th:if="${(car.imageUrls == null || car.imageUrls.isEmpty()) && car.thumbnailUrl != null}" class="car-image" style="padding: 0;">
+                    <img th:src="${car.thumbnailUrl}" style="width: 100%; height: 100%; object-fit: cover;" alt="Car image">
+                </div>
+                <div th:if="${(car.imageUrls == null || car.imageUrls.isEmpty()) && car.thumbnailUrl == null}" class="car-image">No Image</div>
+                <div class="car-details-section">
+                    <h1 class="car-title" th:text="${car.brand + ' ' + car.model}"></h1>
+                    <p class="car-price" th:text="'€' + ${#numbers.formatDecimal(car.price, 1, 2)}"></p>
+
+                    <div class="spec-row">
+                        <div class="spec-item">
+                            <div class="spec-label">Year</div>
+                            <div class="spec-value" th:text="${car.year}"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Mileage</div>
+                            <div class="spec-value" th:text="${car.mileage + ' km'}"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Fuel Type</div>
+                            <div class="spec-value" th:text="${car.fuelType}"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Transmission</div>
+                            <div class="spec-value" th:text="${car.transmission}"></div>
+                        </div>
+                    </div>
+
+                    <div class="description-section">
+                        <h3>Description</h3>
+                        <p th:text="${car.description}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="car-details-section">
+                    <div class="seller-info">
+                        <p class="seller-name">Seller: <span th:text="${car.ownerUsername}"></span></p>
+                        <p style="color: #6c757d; margin-bottom: 0;">Listed on: <span th:text="${car.createdAt != null ? #temporals.format(car.createdAt, 'MMM dd, yyyy') : 'N/A'}"></span></p>
+                    </div>
+
+                    <div class="action-buttons" sec:authorize="isAuthenticated()">
+                        <button class="btn btn-primary btn-contact" data-bs-toggle="modal" data-bs-target="#contactModal">
+                            Contact Seller
+                        </button>
+                    </div>
+
+                    <div sec:authorize="isAnonymous()" class="alert alert-info mt-3">
+                        <a th:href="@{/login}">Login</a> to contact the seller
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/car}" class="btn btn-secondary mt-4">Back to Cars</a>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Contact Seller</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Contact information will be sent to the seller's email.</p>
+                <div class="mb-3">
+                    <label class="form-label">Your Message</label>
+                    <textarea id="contact-message" class="form-control" rows="4" placeholder="Enter your message..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button id="contact-send-btn" type="button" class="btn btn-primary">Send Message</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Message Sent Modal -->
+<div class="modal fade" id="messageSentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Message Sent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Your message has been sent to the seller.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>About MobileMK</h5>
+                <p>Your trusted platform for buying and selling cars online.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50">Browse Cars</a></li>
+                    <li><a href="#" class="text-white-50">Post Your Car</a></li>
+                    <li><a href="#" class="text-white-50">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Email: info@mobilemk.com<br>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <hr class="bg-white-50">
+        <p class="text-center text-white-50 mb-0">&copy; 2026 MobileMK. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sendBtn = document.getElementById("contact-send-btn");
+        const contactModalEl = document.getElementById("contactModal");
+        const sentModalEl = document.getElementById("messageSentModal");
+        const messageInput = document.getElementById("contact-message");
+
+        if (!sendBtn || !contactModalEl || !sentModalEl) {
+            return;
+        }
+
+        sendBtn.addEventListener("click", () => {
+            const contactModal = bootstrap.Modal.getOrCreateInstance(contactModalEl);
+            contactModal.hide();
+
+            const sentModal = bootstrap.Modal.getOrCreateInstance(sentModalEl);
+            sentModal.show();
+
+            if (messageInput) {
+                messageInput.value = "";
+            }
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+

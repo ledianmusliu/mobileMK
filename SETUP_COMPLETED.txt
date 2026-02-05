@@ -1,0 +1,256 @@
+POSTGRESQL CONNECTION & APPLICATION SETUP - COMPLETED
+
+================================================================================
+WHAT WAS DONE
+================================================================================
+
+1. UPDATED CONNECTION STRING
+   File: src/main/resources/application.properties
+
+   Changed:
+     spring.datasource.url=jdbc:postgresql://localhost:5432/car_selling_db
+     spring.datasource.username=postgres
+     spring.datasource.password=postgres
+
+   Status: UPDATED AND READY
+
+2. CREATED AUTOMATED SETUP SCRIPTS
+
+   run.bat (Windows Command Prompt)
+     - Checks PostgreSQL installation
+     - Creates database
+     - Builds application
+     - Runs application
+
+   run.ps1 (Windows PowerShell)
+     - Same as run.bat but PowerShell version
+     - Better error messages
+     - More robust
+
+3. CREATED SETUP DOCUMENTATION
+
+   SETUP.txt
+     - Comprehensive setup instructions
+     - Troubleshooting guide
+     - Manual setup steps
+     - Quick test workflow
+     - Database credentials
+
+4. CONFIGURED DATABASE SETTINGS
+
+   Database: car_selling_db
+   Username: postgres
+   Password: postgres
+   Host: localhost
+   Port: 5432
+
+   Hibernate DDL: create-drop (auto-creates tables)
+
+================================================================================
+HOW TO RUN THE APPLICATION
+================================================================================
+
+EASIEST WAY (One Click):
+  1. Double-click: run.bat
+  2. Wait for build
+  3. Application starts at http://localhost:8080
+
+OR PowerShell:
+  1. Open PowerShell in project folder
+  2. Run: .\run.ps1
+  3. Wait for build
+  4. Application starts at http://localhost:8080
+
+MANUAL BUILD:
+  1. Open terminal/command prompt
+  2. Navigate to project folder
+  3. Run: mvnw.cmd clean package -DskipTests
+  4. Wait for BUILD SUCCESS
+  5. Run: java -jar target/mobileMK-0.0.1-SNAPSHOT.jar
+
+================================================================================
+FILES CREATED/MODIFIED
+================================================================================
+
+MODIFIED:
+  - src/main/resources/application.properties
+    Password changed from 'password' to 'postgres'
+
+CREATED:
+  - run.bat (Windows batch script)
+  - run.ps1 (PowerShell script)
+  - SETUP.txt (Setup instructions)
+  - SETUP_COMPLETED.txt (This file)
+
+================================================================================
+REQUIREMENTS
+================================================================================
+
+MUST HAVE:
+  - PostgreSQL 12+ installed and running
+  - Java 25+ installed
+  - Network connection to download dependencies
+
+OPTIONAL:
+  - Maven installed (project has built-in mvnw.cmd)
+  - pgAdmin for database management
+  - IDE like IntelliJ or VS Code
+
+================================================================================
+DATABASE CREATION
+================================================================================
+
+The run scripts will automatically attempt to create the database.
+
+If manual creation needed:
+
+  Command Prompt:
+    psql -U postgres -c "CREATE DATABASE car_selling_db;"
+
+  PowerShell:
+    & "C:\Program Files\PostgreSQL\XX\bin\psql.exe" -U postgres -c "CREATE DATABASE car_selling_db;"
+
+  pgAdmin GUI:
+    Right-click Databases > Create > Database > Name: car_selling_db
+
+================================================================================
+POSTGRESQL CHECK
+================================================================================
+
+To verify PostgreSQL is working:
+
+  Command Prompt:
+    psql -U postgres -c "SELECT version();"
+
+  Should show:
+    PostgreSQL XX.X on Windows ...
+
+To verify database exists:
+
+  Command Prompt:
+    psql -U postgres -l
+
+  Should show:
+    car_selling_db | postgres | UTF8 | ...
+
+================================================================================
+APPLICATION STARTUP CHECK
+================================================================================
+
+When application starts, look for:
+
+  . ____ _ __ _ _
+  /\\ / ___'_ __ _ _(_)_ __ __ _ \ \ \ \
+  ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+  =========|_|==============|___/=/_/_/_/
+
+  Started MobileMkApplication in X.XXX seconds (JVM running for X.XXX)
+
+If you see this, application is RUNNING!
+
+Open browser: http://localhost:8080
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Start application using run.bat or run.ps1
+2. Wait for startup messages
+3. Open http://localhost:8080 in browser
+4. Register new account
+5. Post car listings
+6. Test search and filtering
+7. Create admin user (optional)
+8. Test admin features (optional)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: psql command not found
+  Solution: Add PostgreSQL to system PATH
+
+Issue: Database connection refused
+  Solution: Verify PostgreSQL is running
+
+Issue: Port 8080 already in use
+  Solution: Change server.port in application.properties
+
+Issue: Build fails
+  Solution: Check Java version (needs Java 25+)
+
+Issue: Tables not created
+  Solution: Check PostgreSQL connection
+  Check logs for error messages
+
+See SETUP.txt for detailed troubleshooting!
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+DATABASE MODE: create-drop
+  - Database is recreated on each startup
+  - All data is lost when server stops
+  - Good for development and testing
+  - Change to 'update' for production
+
+DEFAULT CREDENTIALS:
+  Database: postgres / postgres
+  Application: Register new account
+
+DEFAULT CONFIGURATION:
+  Server: http://localhost:8080
+  Database: car_selling_db
+  Context: /
+
+================================================================================
+SUCCESS INDICATORS
+================================================================================
+
+Application is working if you see:
+  ✓ Started MobileMkApplication in X seconds
+  ✓ Homepage loads at http://localhost:8080
+  ✓ Can register new account
+  ✓ Can login
+  ✓ Can post car listing
+  ✓ Can browse cars
+  ✓ Can search cars
+  ✓ Database tables created (check pgAdmin)
+
+================================================================================
+FILES PROVIDED FOR REFERENCE
+================================================================================
+
+Documentation:
+  - README.md (Comprehensive guide)
+  - QUICKSTART.md (Getting started)
+  - SETUP.txt (Setup instructions)
+  - COMPLETION_REPORT.txt (What was built)
+  - IMPLEMENTATION_SUMMARY.md (Architecture)
+
+Setup Scripts:
+  - run.bat (Windows batch)
+  - run.ps1 (PowerShell)
+
+Configuration:
+  - src/main/resources/application.properties (Updated with PostgreSQL settings)
+  - pom.xml (Maven configuration)
+
+================================================================================
+YOU ARE READY TO GO!
+================================================================================
+
+PostgreSQL Connection: CONFIGURED
+Application: READY TO BUILD AND RUN
+Database: READY TO CREATE (automatic)
+Scripts: READY TO USE
+
+Next: Double-click run.bat OR run run.ps1 to start!
+
+================================================================================
+TIMESTAMP: Created Feb 02, 2026
+STATUS: ALL SETUP COMPLETE - READY TO RUN
+================================================================================

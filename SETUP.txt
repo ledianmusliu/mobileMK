@@ -1,0 +1,258 @@
+SETUP INSTRUCTIONS FOR CARSELL APPLICATION
+
+================================================================================
+OPTION 1: AUTOMATED SETUP (RECOMMENDED)
+================================================================================
+
+Windows Command Prompt (cmd.exe):
+  1. Navigate to project folder
+  2. Run: run.bat
+  3. Wait for build to complete
+  4. Application will start automatically
+
+Windows PowerShell:
+  1. Navigate to project folder
+  2. Run: powershell -ExecutionPolicy Bypass -File run.ps1
+  3. Wait for build to complete
+  4. Application will start automatically
+
+================================================================================
+OPTION 2: MANUAL SETUP
+================================================================================
+
+STEP 1: ENSURE POSTGRESQL IS INSTALLED
+  - Check if PostgreSQL is installed
+  - Verify PostgreSQL is running (check Services on Windows)
+  - Default installation uses password 'postgres'
+  - Default port is 5432
+
+STEP 2: CREATE DATABASE
+
+  Windows Command Prompt:
+    psql -U postgres -c "CREATE DATABASE car_selling_db;"
+
+  OR
+
+  PostgreSQL pgAdmin GUI:
+    - Open pgAdmin
+    - Right-click Databases
+    - Create > Database
+    - Name: car_selling_db
+    - Click Save
+
+STEP 3: VERIFY CONNECTION STRING
+
+  File: src/main/resources/application.properties
+
+  Current settings:
+    spring.datasource.url=jdbc:postgresql://localhost:5432/car_selling_db
+    spring.datasource.username=postgres
+    spring.datasource.password=postgres
+
+  Adjust 'password' if your PostgreSQL password is different
+
+STEP 4: BUILD APPLICATION
+
+  Run: mvnw.cmd clean package -DskipTests
+
+  Wait for: BUILD SUCCESS message
+
+STEP 5: RUN APPLICATION
+
+  After build completes, run:
+    java -jar target/mobileMK-0.0.1-SNAPSHOT.jar
+
+  You should see:
+    Started MobileMkApplication in X.XXX seconds
+
+STEP 6: ACCESS APPLICATION
+
+  Open browser and go to:
+    http://localhost:8080
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: PostgreSQL command not found
+SOLUTION:
+  - Install PostgreSQL from https://www.postgresql.org/download/windows/
+  - Add PostgreSQL bin folder to Windows PATH:
+    C:\Program Files\PostgreSQL\15\bin
+  - Restart terminal/IDE
+
+PROBLEM: Can't connect to PostgreSQL
+SOLUTION:
+  - Verify PostgreSQL service is running (Windows Services)
+  - Check username/password in application.properties
+  - Verify database exists:
+    psql -U postgres -l
+  - Create database if missing:
+    psql -U postgres -c "CREATE DATABASE car_selling_db;"
+
+PROBLEM: Port 8080 already in use
+SOLUTION:
+  - Edit: src/main/resources/application.properties
+  - Change: server.port=8080
+  - To: server.port=8081 (or any free port)
+  - Rebuild and run
+
+PROBLEM: Build fails with Java version error
+SOLUTION:
+  - Verify Java 25 is installed: java -version
+  - Update JAVA_HOME environment variable if needed
+  - Rebuild project
+
+PROBLEM: Maven build hangs
+SOLUTION:
+  - Press Ctrl+C to cancel
+  - Clear Maven cache: mvnw.cmd clean
+  - Rebuild: mvnw.cmd package -DskipTests
+
+PROBLEM: Application starts but 404 error on localhost:8080
+SOLUTION:
+  - Check terminal for error messages
+  - Verify templates are in: src/main/resources/templates/
+  - Check logs for database connection errors
+  - Restart application
+
+PROBLEM: Login always fails
+SOLUTION:
+  - Create new account via registration page
+  - Check console for validation errors
+  - Verify user is enabled in database:
+    SELECT * FROM users;
+
+================================================================================
+QUICK TEST WORKFLOW
+================================================================================
+
+After application starts:
+
+1. GO TO: http://localhost:8080
+   You should see the CarSell homepage
+
+2. REGISTER NEW ACCOUNT:
+   - Click "Register"
+   - Username: testuser
+   - Email: test@example.com
+   - Password: password123
+   - Confirm: password123
+   - Click "Create Account"
+
+3. LOGIN:
+   - Click "Login"
+   - Username: testuser
+   - Password: password123
+   - Click "Login"
+
+4. POST CAR:
+   - Click "Post Car"
+   - Brand: Toyota
+   - Model: Camry
+   - Year: 2020
+   - Price: 25000
+   - Mileage: 50000
+   - Fuel Type: Petrol
+   - Transmission: Automatic
+   - Description: Great car, well maintained
+   - Click "Post Car"
+
+5. VIEW CARS:
+   - Click "Browse Cars"
+   - Your car should appear in the list
+
+6. SEARCH:
+   - Go to home page
+   - Search by brand "Toyota"
+   - Filter by price (20000-30000)
+   - Click "Search"
+
+7. LOGOUT:
+   - Click "Logout" in navbar
+
+SUCCESS! Application is working!
+
+================================================================================
+DATABASE CREDENTIALS
+================================================================================
+
+Username: postgres
+Password: postgres
+Host: localhost
+Port: 5432
+Database: car_selling_db
+
+To connect with pgAdmin or other tools:
+  Host: localhost
+  Port: 5432
+  Username: postgres
+  Password: postgres
+  Database: car_selling_db
+
+================================================================================
+FILES CREATED FOR SETUP
+================================================================================
+
+run.bat          - Windows batch script to build and run
+run.ps1          - PowerShell script to build and run
+SETUP.txt        - This file
+
+Use either run.bat or run.ps1 for automated setup!
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+- Application uses create-drop mode (database recreated on start)
+- All data is lost when application stops (if using create-drop)
+- To persist data, change in application.properties:
+  spring.jpa.hibernate.ddl-auto=update
+- First startup creates all tables automatically
+- Default port is 8080 (changeable in application.properties)
+- Application logs are printed to console
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+After successful startup:
+1. Explore the application features
+2. Read README.md for detailed documentation
+3. Check QUICKSTART.md for more examples
+4. Customize styling in static/css/custom.css
+5. Modify code as needed
+6. Deploy to production when ready
+
+================================================================================
+GET HELP
+================================================================================
+
+Check README.md for:
+  - Complete API documentation
+  - Feature overview
+  - Database schema details
+  - Deployment instructions
+
+Check QUICKSTART.md for:
+  - Setup troubleshooting
+  - Common issues
+  - REST API examples
+
+Check IMPLEMENTATION_SUMMARY.md for:
+  - Architecture overview
+  - Component details
+  - Technology stack
+
+================================================================================
+READY TO START?
+================================================================================
+
+Windows Users:
+  Double-click: run.bat
+  OR
+  Run in PowerShell: .\run.ps1
+
+Then open: http://localhost:8080
+
+Good luck!
